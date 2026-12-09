@@ -1,0 +1,27 @@
+# Render Blueprint example, to be deployed from a private Git repository.
+# Uses an existing Supabase/Postgres project; does NOT create a DB itself.
+services:
+  - type: web
+    name: thenicsai-api
+    runtime: docker
+    plan: starter
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_ANON_KEY
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: REVENUECAT_SECRET_KEY
+        sync: false
+      - key: REVENUECAT_WEBHOOK_TOKEN
+        sync: false
+      - key: REVENUECAT_ENTITLEMENT_ID
+        value: thenics_pro
+      - key: CORS_ORIGINS
+        value: https://yourdomain.com

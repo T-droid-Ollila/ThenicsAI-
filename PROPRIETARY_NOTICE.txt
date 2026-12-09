@@ -1,0 +1,5 @@
+ThenicsAI prototype source code — private engineering review only.
+Copyright (c) 2026 ThenicsAI project owners. All rights reserved.
+No third-party or contributor rights are waived or superseded by this notice.
+This notice is not a license for third-party dependencies, model weights or datasets.
+Project ownership and contribution agreements must be reviewed before public release.
