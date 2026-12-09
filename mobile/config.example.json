@@ -1,0 +1,9 @@
+{
+  "DEMO_MODE": "false",
+  "SUPABASE_URL": "https://your-project.supabase.co",
+  "SUPABASE_ANON_KEY": "your-client-publishable-key",
+  "API_URL": "https://api.yourdomain.com",
+  "REVENUECAT_PUBLIC_KEY": "goog_your_public_sdk_key",
+  "PRIVACY_URL": "https://yourdomain.com/privacy",
+  "TERMS_URL": "https://yourdomain.com/terms"
+}

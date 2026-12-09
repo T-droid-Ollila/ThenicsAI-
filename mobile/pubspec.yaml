@@ -1,0 +1,20 @@
+name: thenicsai
+version: 0.1.0+1
+description: ThenicsAI - Android-first athletic intelligence starter.
+publish_to: none
+environment:
+  sdk: '>=3.6.0 <4.0.0'
+dependencies:
+  flutter:
+    sdk: flutter
+  camera: ^0.12.2
+  http: ^1.6.0
+  supabase_flutter: ^2.18.3
+  purchases_flutter: ^12.1.0
+  url_launcher: ^6.3.3
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+flutter:
+  uses-material-design: true
