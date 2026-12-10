@@ -1,6 +1,9 @@
 """Extract review frames and timestamps from local exercise videos using Ray Data.
 
 This script deliberately performs NO pose estimation or facial analysis.
+
+At ths point we extract frames for human review and labeling, not for automated model training.
+
 """
 
 # Parse command-line arguments supplied from PowerShell.
@@ -16,13 +19,17 @@ import cv2
 import numpy as np
 # Ray Data decodes and samples frames from video files.
 import ray
+import os
+from functools import partial
+from PIL import Image
 
 # Supported extensions for our local exercise recordings.
 VIDEO_EXTENSIONS = {".mp4", ".mov", ".mkv", ".avi", ".webm"}
 
 
 def find_videos(input_path: Path) -> list[Path]:
-    """Return one video or all supported videos in a directory."""
+    """Return one video or all supported videos in a directory / sub-directorry."""
+
     # Process an explicit file directly, if given.
     if input_path.is_file():
         return [input_path]
@@ -34,7 +41,7 @@ def find_videos(input_path: Path) -> list[Path]:
                   if p.is_file() and p.suffix.lower() in VIDEO_EXTENSIONS)
 
 
-def extract(input_path: Path, output_dir: Path, sample_fps: int,
+def extract_frames(input_path: Path, output_dir: Path, sample_fps: int,
             max_width: int) -> None:
     """Save sampled RGB frames as JPEGs and create a CSV manifest."""
     # Prevent invalid sampling rates.
@@ -128,17 +135,47 @@ def extract(input_path: Path, output_dir: Path, sample_fps: int,
 
 
 if __name__ == "__main__":
-    # Define the command-line interface.
-    parser = argparse.ArgumentParser(description="Extract frames for labeling")
-    # Accept either one video file or a folder of videos.
-    parser.add_argument("--input", required=True, type=Path)
-    # Choose where to save images and metadata.
-    parser.add_argument("--output", default="data", type=Path)
-    # Set the review sampling rate (2 FPS by default).
-    parser.add_argument("--fps", default=2, type=int)
-    # Limit image width to avoid excessive disk use.
-    parser.add_argument("--max-width", default=640, type=int)
-    # Convert supplied command-line flags into Python values.
-    args = parser.parse_args()
-    # Run the video-to-frames pipeline.
-    extract(args.input, args.output, args.fps, args.max_width)
+    # if not ray.init():
+    ray.init()
+    # # Define the command-line interface.
+    # parser = argparse.ArgumentParser(description="Extract frames for labeling")
+    # # Accept either one video file or a folder of videos.
+    # parser.add_argument("--input", required=True, type=Path)
+    # # Choose where to save images and metadata.
+    # parser.add_argument("--output", default="data", type=Path)
+    # # Set the review sampling rate (2 FPS by default).
+    # parser.add_argument("--fps", default=2, type=int)
+    # # Limit image width to avoid excessive disk use.
+    # parser.add_argument("--max-width", default=640, type=int)
+    # # Convert supplied command-line flags into Python values.
+    # args = parser.parse_args()
+    # # Run the video-to-frames pipeline.
+    # extract_frames(args.input, args.output, args.fps, args.max_width)
+    files = find_videos(Path("C:/ThenicsAI-/videos/videos/Back_workout"))
+    while len(files) > 0:
+        for file in files:
+            print(f"Processing video: {file}")
+            # view the video file to get the number of frames using OpenCV
+            cap = cv2.VideoCapture(str(file))
+            if not cap.isOpened():
+                print(f"Error opening video file: {file}")
+                continue
+            frame_count = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
+            print(f"Total frames in video: {frame_count}")
+            cap.release()
+        break
+
+
+
+
+
+# At this we want to obtain the number of frames from our video samples bi using python then opencv
+# making key considertions on aspects like optical flow which incorporates speed and direction of object and High batch processing
+# throughoutput
+# Understanding that our goal is not bounding boxes but rather motion detection which for our case would make us consider pose estimation.
+
+# Further deveopment incorporates frme differencing to understand which frames have movement to cause the downstream model to be able to understand the motion of the object in the video
+# Then we can use this information to create a more robust model for our downstream tasks.
+# 1.Frame differencing
+# 2. Optical flow
+# 3. Pose estimation
