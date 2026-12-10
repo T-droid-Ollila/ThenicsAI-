@@ -4,9 +4,9 @@ A local research prototype for body-framing feedback, temporal exercise labeling
 
 ## The three milestones
 
-**2. Framing:** select a visible side, verify required landmarks' presence/visibility and normalized image position, return `READY`, `REPOSITION`, `NO_POSE` or `TRACKING_UNRELIABLE`.
+**2. Framing:** select a visible side, verify required landmarks' visibility and normalized image position, return `READY`, `REPOSITION`, `NO_POSE` or `TRACKING_UNRELIABLE`.
 
-**3. Labeling:** sample images only for review, but annotate the actual timeline in `annotations/segments_template.csv`. Each contiguous event uses start/end ms, exercise class, phase, rep id, subject/session, visibility and review status. Splits must be grouped by subject or recording session. Mixed-exercise videos require time interval boundaries first. Use `scripts/validate_annotations.py` after human entry.
+**3. Labeling:** sample images only for review, but annotate the actual timeline in `annotations/segments_template.csv`. Each contiguous event uses start/end in ms, exercise class, phase, rep id, session, visibility and review status. Splits must be grouped by recording session. Mixed-exercise videos require time interval boundaries first. Use `scripts/validate_annotations.py` after human entry.
 
 **4. Counting:** turn reliable landmark frames into pixel-aspect-correct 2D joint angles, apply EMA smoothing, then use debounced TOP→BOTTOM→TOP transitions. Partial movements and long detection gaps do not increment the count. **The thresholds are unvalidated heuristics, NOT authoritative fitness standards.**
 
@@ -18,8 +18,6 @@ py -3.11 -m venv .venv
 python -m pip install --upgrade pip
 python -m unittest discover -s tests -v
 ```
-
-No third-party dependencies are needed for core + tests. Try the fully synthetic fixture (not real fitness evidence) before using videos:
 
 ```powershell
 python -m scripts.analyze_landmarks --input examples/SYNTHETIC_pushup_pose_frames.jsonl --exercise push_up --output data/synthetic_feedback.csv
@@ -69,16 +67,16 @@ Representative feedback record:
 
 This is not a measured real-video output. No labeled or unlabelled personal data is included in this package.
 
-## Development cautions
+## Development
 
-- Default exercise is selected by user; there is no automatic class detection yet.
+- Default exercise is selected by user; depending on the class identified the model fires depending on which exercise user selects.
 - Confidence and camera framing are not the same as correct exercise form.
-- 2D joint angles depend on viewing angle, occlusion, and resolution; do not claim clinically validated form assessment.
+- 2D joint angles depend on viewing angle, occlusion, and resolution .
 - Lock one camera-visible body side through the repetition when feasible; this example resets side after sustained tracking loss.
 - Avoid repeatedly announcing a cue on every frame; later Android text-to-speech should debounce event changes and include a cooldown.
 - Evaluate per-repetition precision/recall, count error, time tolerance, and tracking failure rates against manually labeled videos; do not split frames from one subject/session across train and test.
-- For Android, reimplement the same small state machine in Kotlin, or later consider a cross-platform native library; do not host it behind a live-video API by default.
-- This archive does not select a public open-source license for your proprietary ThenicsAI core. Review third-party data/model licenses and contributor ownership before distribution.
+- We shall undertake to use Flutter as it maintains one core logic across different operating systems and is fast , simple and reduces development and maintenace bottlenecks.
+- Review third-party data/model licenses and contributor ownership before distribution.
 
 ## Next validation step
 
